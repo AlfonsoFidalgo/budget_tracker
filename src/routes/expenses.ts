@@ -62,7 +62,7 @@ expensesRouter.param(
 );
 
 expensesRouter.get("/", (req: Request, res: Response) => {
-  res.status(200).send({ expenses: Expenses });
+  res.status(200).send(Expenses);
 });
 
 expensesRouter.get("/:expenseId", (req: ExpenseRequest, res: Response) => {
