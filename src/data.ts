@@ -35,7 +35,7 @@ export const Expenses = [
   {
     id: 3,
     name: "Dinner with people",
-    cost: 35,
+    cost: 350,
     budgetId: 2,
   },
 ];
