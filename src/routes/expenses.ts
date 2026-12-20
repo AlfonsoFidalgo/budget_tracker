@@ -16,7 +16,7 @@ interface ExpenseRequest extends Request {
 const validateExpense = (
   req: ExpenseRequest,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): void => {
   const { name, cost, budgetId } = req.body;
   if (typeof cost !== "number") {
@@ -49,7 +49,7 @@ expensesRouter.param(
       return;
     }
     const expenseIndex = Expenses.findIndex(
-      (expense) => expense.id === expenseId
+      (expense) => expense.id === expenseId,
     );
     if (expenseIndex === -1) {
       res.status(400).send("Invalid expenseId");
@@ -58,16 +58,16 @@ expensesRouter.param(
     req.expenseId = String(expenseId);
     req.expenseIndex = expenseIndex;
     next();
-  }
+  },
 );
 
 expensesRouter.get("/", (req: Request, res: Response) => {
-  res.status(200).send(Expenses);
+  res.status(200).send([]);
 });
 
 expensesRouter.get("/:expenseId", (req: ExpenseRequest, res: Response) => {
   const filteresExpenses = Expenses.filter(
-    (expense) => expense.id === Number(req.expenseId)
+    (expense) => expense.id === Number(req.expenseId),
   );
   res.status(200).send(filteresExpenses);
 });
@@ -86,7 +86,7 @@ expensesRouter.post(
       Expenses.push(payload);
       res.status(201).send(req.newExpense);
     }
-  }
+  },
 );
 
 expensesRouter.delete("/:expenseId", (req: ExpenseRequest, res: Response) => {
@@ -111,7 +111,7 @@ expensesRouter.put(
       res.send(updatedExpense);
     }
     res.send();
-  }
+  },
 );
 
 export default expensesRouter;
