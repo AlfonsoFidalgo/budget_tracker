@@ -5,7 +5,8 @@
   "main": "dist/index.js",
   "scripts": {
     "test": "node --require ts-node/register --test src/__tests__/*.test.ts",
-    "dev": "nodemon src/index.ts"
+    "dev": "nodemon src/index.ts",
+    "build": "tsc"
   },
   "author": "Alfonso Fidalgo",
   "license": "ISC",
